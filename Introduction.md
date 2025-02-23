@@ -1,5 +1,6 @@
 My goal is to create an application for reading and editing nested lists in plain-text file format.
 
+# version 1.0.0
 ```
 project 0:
 Note 0
