@@ -29,7 +29,8 @@ project 1:
 ```
 
 Symbols and their meanings:
-**-** or *****: A regular list item. These symbols are interchangeable and denote an active or incomplete item.
+**-** or **\***: A regular list item. These symbols are interchangeable and denote an active or incomplete item.
+
 **>**: A collapsed item. This indicates that there are nested elements under this item that are currently hidden.
 **x**: A completed item. This symbol indicates that the task is done.
 **@mark**: An annotation or label that can be added to an item for emphasis or additional information.
