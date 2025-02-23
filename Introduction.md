@@ -4,28 +4,28 @@ My goal is to create an application for reading and editing nested lists in plai
 ```
 project 0:
 Note 0
-	- item 0 0 @mark
+	- item 0 0
 	Note 0 0
 	* item 0 1
 		* item 0 1 0 @done
 		Note 0 1 0
 project 1:
 	* item 1 0
-	- item 1 1
+	- item 1 1 @mark
 ```
 
 # version 2.0.0 (coming soon)
 ```
 project 0:
 Note 0
-	- item 0 0 @mark
+	- item 0 0
 	Note 0 0
 	> item 0 1
 		x item 0 1 0
 		Note 0 1 0
 project 1:
 	* item 1 0
-	- item 1 1
+	! item 1 1
 ```
 
 Symbols and their meanings:
@@ -36,4 +36,4 @@ Symbols and their meanings:
 
 **x** - A completed item. This symbol indicates that the task is done
 
-**@mark** - An annotation or label that can be added to an item for emphasis or additional information
+**!** - An annotation or label that can be added to an item for emphasis or additional information
