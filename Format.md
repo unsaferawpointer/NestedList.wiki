@@ -2,47 +2,34 @@
 
 ## Overview
 
-NestedList documents use the `.nlist` file extension.
-
-A `.nlist` file contains JSON data.
+NestedList documents use the `.nlist` file extension and store data as JSON.
 
 ## Version 1.0.0
-
-### Schema
 
 ```json
 {
   "version": "1.0.0",
   "content": {
     "view": 1,
-    "items": [Item]
+    "items": [
+      {
+        "children": [...],
+        "value": {
+          "options": 0,
+          "text": "item",
+          "note": "note",
+          "uuid": "UUID",
+          "style": {
+            "item": {}
+          }
+        }
+      }
+    ]
   }
 }
 ```
 
-### ItemValue fields
-
-| Field | Type | Required | Notes |
-|---|---|---:|---|
-| `options` | `Int` | Yes | Bitmask |
-| `text` | `String` | Yes | Item text |
-| `note` | `String` | No | Optional note |
-| `uuid` | `String` | Yes | Unique identifier |
-| `style` | `Object` | Yes | Visual style |
-
-### Style variants
-
-Regular item:
-
-```json
-{
-  "style": {
-    "item": {}
-  }
-}
-```
-
-Section item:
+Section style variant:
 
 ```json
 {
@@ -57,36 +44,59 @@ Section item:
 }
 ```
 
-## Version 2.0.0
+### Fields
 
-### Schema
+- `version` — document format version
+- `content` — document payload
+- `view` — view mode identifier
+- `items` — root items
+- `children` — nested items
+- `value` — item payload
+- `options` — flags bitmask
+- `text` — item text
+- `note` — optional note
+- `uuid` — unique item identifier
+- `style` — item style
+- `item` — regular item style
+- `section` — section style
+- `icon.name` — icon identifier
+- `icon.color` — icon color identifier
+
+## Version 2.0.0
 
 ```json
 {
   "version": "2.0.0",
   "content": {
     "view": 1,
-    "items": [Item]
+    "items": [
+      {
+        "children": [...],
+        "value": {
+          "options": 0,
+          "text": "item",
+          "note": "note",
+          "uuid": "UUID",
+          "iconName": 10,
+          "tintColor": 3
+        }
+      }
+    ]
   }
 }
 ```
 
-### ItemValue fields
+### Fields
 
-| Field | Type | Required | Notes |
-|---|---|---:|---|
-| `options` | `Int` | Yes | Bitmask |
-| `text` | `String` | Yes | Item text |
-| `note` | `String` | No | Optional note |
-| `uuid` | `String` | Yes | Unique identifier |
-| `iconName` | `Int` | No | Section icon identifier |
-| `tintColor` | `Int` | No | Section icon color identifier |
-
-## Common rules
-
-- `content.items` contains root items
-- `children` contains nested items
-- structure is recursive
-- `children` is optional
-- `note` is optional
-- `options` is a bitmask
+- `version` — document format version
+- `content` — document payload
+- `view` — view mode identifier
+- `items` — root items
+- `children` — nested items
+- `value` — item payload
+- `options` — flags bitmask
+- `text` — item text
+- `note` — optional note
+- `uuid` — unique item identifier
+- `iconName` — icon identifier
+- `tintColor` — icon color identifier
